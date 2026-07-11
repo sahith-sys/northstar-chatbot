@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Thermal base layers">
+  <rect width="420" height="320" fill="#dcedf3"/>
+  <path d="M92 112l74-58h88l74 58-38 48-42-34v166H172V126l-42 34z" fill="#b65f38"/>
+  <path d="M172 54h76l-18 44h-40z" fill="#f4f7ef"/>
+  <path d="M174 150h72M174 188h72M174 226h72" stroke="#f4f7ef" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+  <circle cx="314" cy="64" r="28" fill="#e0a93f"/>
+</svg>

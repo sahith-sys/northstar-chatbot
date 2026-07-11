@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Hiking boots">
+  <rect width="420" height="320" fill="#eef4e7"/>
+  <path d="M82 190h124l28 54h-28l-22 26H78c-28 0-42-18-30-42z" fill="#8a563b"/>
+  <path d="M226 180h108l34 64h-34l-22 26H204c-26 0-40-18-28-42z" fill="#b65f38"/>
+  <path d="M98 142h92l16 48H82zM244 132h76l14 48H226z" fill="#1f5b45"/>
+  <path d="M102 222h96M226 222h112" stroke="#324f46" stroke-width="10" stroke-linecap="round"/>
+  <path d="M126 154l48 30M150 154l48 30M268 146l42 28M290 146l42 28" stroke="#e0a93f" stroke-width="6"/>
+</svg>

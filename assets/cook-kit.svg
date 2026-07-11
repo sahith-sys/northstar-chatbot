@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Camping cookware kit">
+  <rect width="420" height="320" fill="#dcedf3"/>
+  <path d="M116 132h188l-18 126H134z" fill="#324f46"/>
+  <path d="M128 112h164v40H128z" fill="#1f5b45"/>
+  <path d="M158 112c0-38 104-38 104 0" fill="none" stroke="#b65f38" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="154" cy="88" r="26" fill="#e0a93f"/>
+  <path d="M96 258h228" stroke="#6f8d4e" stroke-width="12" stroke-linecap="round"/>
+</svg>

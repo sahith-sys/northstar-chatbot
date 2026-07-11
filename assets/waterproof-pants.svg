@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Waterproof hiking pants">
+  <rect width="420" height="320" fill="#eef4e7"/>
+  <path d="M146 52h128l18 238h-66l-16-142-18 142h-66z" fill="#324f46"/>
+  <path d="M146 52h128l-6 48H152z" fill="#1f5b45"/>
+  <path d="M210 100v48M172 128h32M218 128h32" stroke="#dcedf3" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="312" cy="76" r="36" fill="#e0a93f" opacity=".85"/>
+</svg>

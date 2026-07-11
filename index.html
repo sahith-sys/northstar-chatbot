@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>North Star Support Bot</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="brand-panel" aria-label="North Star Support Bot overview">
+        <div class="brand-art logo-art">
+          <img src="assets/north-star-logo.png" alt="North Star Outdoor Apparel and Camping Gear logo">
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">Outdoor apparel and camping gear</p>
+          <h1>North Star Support Bot</h1>
+          <p>
+            Friendly, practical help for order tracking, returns, shipping,
+            gear recommendations, and live agent handoff.
+          </p>
+        </div>
+        <div class="status-card">
+          <span class="status-dot" id="statusDot"></span>
+          <div>
+            <p class="status-label">Current state</p>
+            <p class="status-value" id="botState">Chatbot ready</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chat-panel" aria-label="Chat with North Star Support Bot">
+        <header class="chat-header">
+          <div class="chat-title">
+            <img src="assets/north-star-logo.png" alt="" aria-hidden="true">
+            <div>
+            <p class="chat-kicker">Live preview</p>
+            <h2>Customer Support Chat</h2>
+            </div>
+          </div>
+          <button class="icon-button" id="resetButton" type="button" aria-label="Reset conversation" title="Reset conversation">
+            ↻
+          </button>
+        </header>
+
+        <div class="messages" id="messages" role="log" aria-live="polite"></div>
+
+        <div class="quick-actions" id="quickActions" aria-label="Suggested actions"></div>
+
+        <form class="composer" id="chatForm">
+          <label class="sr-only" for="userInput">Message</label>
+          <input
+            id="userInput"
+            name="message"
+            type="text"
+            autocomplete="off"
+            placeholder="Ask about orders, returns, shipping, gear, or a live agent..."
+          >
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

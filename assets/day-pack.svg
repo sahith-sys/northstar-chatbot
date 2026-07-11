@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Outdoor day pack">
+  <rect width="420" height="320" fill="#eef4e7"/>
+  <path d="M126 122c6-54 38-82 84-82s78 28 84 82l16 164H110z" fill="#1f5b45"/>
+  <path d="M154 146h112v72H154z" fill="#6f8d4e"/>
+  <path d="M156 72c28 22 80 22 108 0" fill="none" stroke="#e0a93f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M116 156H78v82h38M304 156h38v82h-38" fill="none" stroke="#324f46" stroke-width="16" stroke-linecap="round"/>
+  <path d="M154 238h112" stroke="#f4f7ef" stroke-width="12" stroke-linecap="round"/>
+</svg>

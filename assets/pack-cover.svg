@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Waterproof pack cover">
+  <rect width="420" height="320" fill="#dcedf3"/>
+  <path d="M128 124c8-54 42-82 82-82s74 28 82 82l22 150H106z" fill="#b65f38"/>
+  <path d="M144 132c4-38 30-62 66-62s62 24 66 62l16 120H128z" fill="#e0a93f"/>
+  <path d="M112 168h196" stroke="#1f5b45" stroke-width="12" stroke-linecap="round"/>
+  <path d="M156 56c32 26 76 26 108 0" fill="none" stroke="#1f5b45" stroke-width="10" stroke-linecap="round"/>
+</svg>

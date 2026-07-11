@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Moisture wicking hiking top">
+  <rect width="420" height="320" fill="#dcedf3"/>
+  <path d="M88 108l76-54h92l76 54-42 54-40-34v164h-80V128l-40 34z" fill="#6f8d4e"/>
+  <path d="M174 54h72l-18 42h-36z" fill="#f4f7ef"/>
+  <path d="M172 156h76M172 194h76M172 232h76" stroke="#1f5b45" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+  <circle cx="322" cy="72" r="28" fill="#e0a93f"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Cold weather gloves">
+  <rect width="420" height="320" fill="#eef4e7"/>
+  <path d="M94 194c0-50 26-86 62-86 22 0 38 18 38 42v96c0 30-22 48-50 48-30 0-50-20-50-50z" fill="#1f5b45"/>
+  <path d="M226 150c0-24 16-42 38-42 36 0 62 36 62 86v50c0 30-20 50-50 50-28 0-50-18-50-48z" fill="#6f8d4e"/>
+  <path d="M126 110V62M156 108V50M264 108V50M294 110V62" stroke="#324f46" stroke-width="16" stroke-linecap="round"/>
+  <path d="M104 232h86M232 232h86" stroke="#e0a93f" stroke-width="14" stroke-linecap="round"/>
+</svg>
