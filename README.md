@@ -64,6 +64,25 @@ The bot recognizes multiple phrasing variations, including:
 - "I need a live agent"
 - "Can I speak to a person?"
 
+## Product Recommendation Validation
+
+The product recommendation flow validates both user answers before recommending a category.
+
+Valid activity choices:
+
+- Hiking
+- Camping
+- Cold weather
+- Rain protection
+
+Valid condition choices:
+
+- Mild
+- Wet
+- Cold
+
+Invalid activity or condition entries trigger the fallback flow instead of returning a product recommendation. Final recommendations are based on the combination of activity and condition, such as hiking + wet or camping + cold.
+
 ## Human Handoff
 
 Users can request a live agent directly. The chatbot transitions into a simulated Live Agent state and clearly explains the handoff. Users can type `main menu` or use the quick action button to return to the chatbot.

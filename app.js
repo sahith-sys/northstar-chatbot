@@ -105,7 +105,88 @@ const mainActions = [
   { label: "Live agent", value: "live agent" },
 ];
 
+const recommendationActivityActions = [
+  { label: "Hiking", value: "hiking" },
+  { label: "Camping", value: "camping" },
+  { label: "Cold weather", value: "cold weather" },
+  { label: "Rain protection", value: "rain protection" },
+  { label: "Main menu", value: "main menu" },
+];
+
+const recommendationConditionActions = [
+  { label: "Mild", value: "mild" },
+  { label: "Wet", value: "wet" },
+  { label: "Cold", value: "cold" },
+  { label: "Main menu", value: "main menu" },
+];
+
 let state;
+
+const recommendationCopy = {
+  rain: "I recommend rain jackets, waterproof shell layers, and rain accessories. Those categories are best for wet trails, camp setup, and changing weather.",
+  cold: "I recommend insulated jackets, thermal base layers, and cold-weather gloves. Those categories keep warmth and layering covered.",
+  camping: "I recommend tents, sleeping bags, and camp cookware. Those categories cover the core overnight camping setup.",
+  hiking: "I recommend hiking boots, moisture-wicking tops, and day packs. Those categories are practical for comfort and support on the trail.",
+};
+
+const recommendationMatrix = {
+  hiking: {
+    mild: {
+      type: "hiking",
+      text: "For hiking in mild conditions, I recommend hiking boots, moisture-wicking tops, and day packs. That combination supports comfort, airflow, and trail essentials.",
+    },
+    wet: {
+      type: "rain",
+      text: "For hiking in wet conditions, I recommend rain jackets, waterproof shell layers, and rain accessories. That combination helps keep both the hiker and gear dry on the trail.",
+    },
+    cold: {
+      type: "cold",
+      text: "For hiking in cold conditions, I recommend insulated jackets, thermal base layers, and cold-weather gloves. That combination supports warmth while staying active.",
+    },
+  },
+  camping: {
+    mild: {
+      type: "camping",
+      text: "For camping in mild conditions, I recommend tents, sleeping bags, and camp cookware. That combination covers shelter, sleep, and simple campsite meals.",
+    },
+    wet: {
+      type: "rain",
+      text: "For camping in wet conditions, I recommend rain jackets, waterproof shell layers, and rain accessories. That combination helps protect people and gear during rainy camp setup.",
+    },
+    cold: {
+      type: "cold",
+      text: "For camping in cold conditions, I recommend insulated jackets, thermal base layers, and cold-weather gloves. That combination adds warmth for chilly nights and camp tasks.",
+    },
+  },
+  "cold-weather": {
+    mild: {
+      type: "hiking",
+      text: "For lighter cold-weather outings in mild conditions, I recommend hiking boots, moisture-wicking tops, and day packs. That combination works well for flexible layering and everyday outdoor trips.",
+    },
+    wet: {
+      type: "rain",
+      text: "For cold-weather outings in wet conditions, I recommend rain jackets, waterproof shell layers, and rain accessories. That combination adds weather protection before layering for warmth.",
+    },
+    cold: {
+      type: "cold",
+      text: "For cold-weather outings in cold conditions, I recommend insulated jackets, thermal base layers, and cold-weather gloves. That combination is the strongest match for warmth and coverage.",
+    },
+  },
+  "rain-protection": {
+    mild: {
+      type: "rain",
+      text: "For rain protection in mild conditions, I recommend rain jackets, waterproof shell layers, and rain accessories. That combination keeps the setup light while covering changing weather.",
+    },
+    wet: {
+      type: "rain",
+      text: "For rain protection in wet conditions, I recommend rain jackets, waterproof shell layers, and rain accessories. That combination is the most direct match for staying dry.",
+    },
+    cold: {
+      type: "cold",
+      text: "For rain protection in cold conditions, I recommend insulated jackets, thermal base layers, and cold-weather gloves. Pairing warmth-focused categories with outer weather protection is the best fit for cold rain.",
+    },
+  },
+};
 
 function initialState() {
   return {
@@ -116,6 +197,46 @@ function initialState() {
       condition: null,
     },
   };
+}
+
+function parseRecommendationActivity(text) {
+  const normalized = normalize(text);
+
+  if (/(hiking|hike|trail|trek|walk)/.test(normalized)) {
+    return "hiking";
+  }
+
+  if (/(camping|camp|tent|overnight|sleeping)/.test(normalized)) {
+    return "camping";
+  }
+
+  if (/(cold weather|cold|winter|snow|freezing)/.test(normalized)) {
+    return "cold-weather";
+  }
+
+  if (/(rain protection|rain|wet weather|waterproof|storm)/.test(normalized)) {
+    return "rain-protection";
+  }
+
+  return null;
+}
+
+function parseRecommendationCondition(text) {
+  const normalized = normalize(text);
+
+  if (/(mild|normal|fair|temperate|warm|dry)/.test(normalized)) {
+    return "mild";
+  }
+
+  if (/(wet|rain|rainy|storm|waterproof|damp)/.test(normalized)) {
+    return "wet";
+  }
+
+  if (/(cold|snow|winter|freezing|chilly)/.test(normalized)) {
+    return "cold";
+  }
+
+  return null;
 }
 
 function startConversation() {
@@ -305,6 +426,7 @@ function handleUserInput(rawText) {
 
 function showMainMenu() {
   state.mode = "main";
+  state.fallbackCount = 0;
   state.recommendation = { activity: null, condition: null };
   setBotState("Chatbot ready");
   addBotMessage("You’re back at the main menu. What can I help with next?");
@@ -376,16 +498,11 @@ function showShipping() {
 
 function startRecommendation() {
   state.mode = "recommendActivity";
+  state.fallbackCount = 0;
   state.recommendation = { activity: null, condition: null };
   setBotState("Product recommendation");
   addBotMessage("Happy to help you gear up. What are you shopping for: hiking, camping, cold weather, or rain protection?");
-  renderActions([
-    { label: "Hiking", value: "hiking" },
-    { label: "Camping", value: "camping" },
-    { label: "Cold weather", value: "cold weather" },
-    { label: "Rain protection", value: "rain protection" },
-    { label: "Main menu", value: "main menu" },
-  ]);
+  renderActions(recommendationActivityActions);
 }
 
 function handleRecommendationActivity(text) {
@@ -401,15 +518,21 @@ function handleRecommendationActivity(text) {
     return;
   }
 
-  state.recommendation.activity = normalize(text);
+  const activity = parseRecommendationActivity(text);
+
+  if (!activity) {
+    handleRecommendationFallback(
+      "I didn’t understand that recommendation choice. Please choose hiking, camping, cold weather, or rain protection.",
+      recommendationActivityActions
+    );
+    return;
+  }
+
+  state.fallbackCount = 0;
+  state.recommendation.activity = activity;
   state.mode = "recommendCondition";
   addBotMessage("Got it. One more question: will this be for mild, wet, or cold conditions?");
-  renderActions([
-    { label: "Mild", value: "mild" },
-    { label: "Wet", value: "wet" },
-    { label: "Cold", value: "cold" },
-    { label: "Main menu", value: "main menu" },
-  ]);
+  renderActions(recommendationConditionActions);
 }
 
 function handleRecommendationCondition(text) {
@@ -425,47 +548,47 @@ function handleRecommendationCondition(text) {
     return;
   }
 
-  state.recommendation.condition = normalize(text);
-  const recommendationType = getRecommendationType(state.recommendation.activity, state.recommendation.condition);
-  const recommendation = getRecommendationText(recommendationType);
-  addBotMessage(`${recommendation}\n\nWant help with anything else?`);
-  addProductCards(productCatalog[recommendationType]);
+  const condition = parseRecommendationCondition(text);
+
+  if (!condition) {
+    handleRecommendationFallback(
+      "I didn’t understand that weather condition. Please choose mild, wet, or cold.",
+      recommendationConditionActions
+    );
+    return;
+  }
+
+  state.fallbackCount = 0;
+  state.recommendation.condition = condition;
+  const recommendation = getRecommendation(state.recommendation.activity, state.recommendation.condition);
+  addBotMessage(`${recommendation.text}\n\nWant help with anything else?`);
+  addProductCards(productCatalog[recommendation.type]);
   state.mode = "main";
   setBotState("Chatbot ready");
   renderActions(mainActions);
 }
 
-function getRecommendationType(activity, condition) {
-  const combined = `${activity} ${condition}`;
-
-  if (/(rain|wet|storm|water)/.test(combined)) {
-    return "rain";
-  }
-
-  if (/(cold|snow|winter|freezing)/.test(combined)) {
-    return "cold";
-  }
-
-  if (/(camp|tent|sleep|overnight)/.test(combined)) {
-    return "camping";
-  }
-
-  if (/(hike|trail|walk|trek|mild)/.test(combined)) {
-    return "hiking";
-  }
-
-  return "hiking";
+function getRecommendation(activity, condition) {
+  return recommendationMatrix[activity]?.[condition] || {
+    type: "hiking",
+    text: recommendationCopy.hiking,
+  };
 }
 
-function getRecommendationText(type) {
-  const recommendationText = {
-    rain: "I recommend starting with rain jackets and waterproof shell layers. They’re the best category for wet trails, camp setup, and changing weather.",
-    cold: "I recommend insulated jackets, thermal base layers, and cold-weather gloves. Those categories will keep warmth and layering covered.",
-    camping: "I recommend tents, sleeping bags, and camp cookware. Those categories cover the core overnight camping setup.",
-    hiking: "I recommend hiking boots, moisture-wicking tops, and day packs. Those categories are practical for comfort and support on the trail.",
-  };
+function handleRecommendationFallback(message, actions) {
+  state.fallbackCount += 1;
 
-  return recommendationText[type];
+  if (state.fallbackCount >= 2) {
+    addBotMessage("I’m still not catching that clearly, so I’ll move you to a simulated Live Agent for help.");
+    startLiveAgent();
+    return;
+  }
+
+  addBotMessage(`${message}\n\nI can also connect you to a live agent if you’d prefer.`);
+  renderActions([
+    ...actions,
+    { label: "Live agent", value: "live agent" },
+  ]);
 }
 
 function startLiveAgent() {
